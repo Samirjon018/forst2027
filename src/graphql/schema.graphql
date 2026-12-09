@@ -1,0 +1,49 @@
+﻿enum LocaleCode {
+  UZ
+  EN
+  RU
+}
+
+type HolidayWish {
+  id: ID!
+  authorName: String!
+  message: String!
+  locale: LocaleCode!
+  themeAccent: String!
+  likesCount: Int!
+  createdAt: String!
+}
+
+type GreetingCard {
+  id: ID!
+  recipientName: String!
+  senderName: String!
+  wishText: String!
+  templateCode: String!
+  createdAt: String!
+}
+
+input CreateWishInput {
+  authorName: String!
+  message: String!
+  locale: LocaleCode = UZ
+  themeAccent: String = "cyan"
+}
+
+input CreateGreetingCardInput {
+  recipientName: String!
+  senderName: String!
+  wishText: String!
+  templateCode: String = "aurora-gold"
+}
+
+type Query {
+  wishes(locale: LocaleCode, limit: Int = 20): [HolidayWish!]!
+  greetingCard(id: ID!): GreetingCard
+}
+
+type Mutation {
+  createWish(input: CreateWishInput!): HolidayWish!
+  likeWish(id: ID!): HolidayWish!
+  createGreetingCard(input: CreateGreetingCardInput!): GreetingCard!
+}
