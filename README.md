@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# frost27
 
-## Getting Started
+Interactive **2027 New Year Celebration Platform** built with a polyglot architecture combining frontend motion, custom WebGL shaders, localized JSON bundles, SQL & GraphQL schemas, a Python FastAPI service, and DevOps automation.
 
-First, run the development server:
+## Key Features
+
+- **2027 Live Countdown (Countdown2027.tsx):** Real-time countdown to 2027-01-01T00:00:00 enhanced with GSAP transitions.
+- **GLSL 3D Snowfall (snow.vert.glsl, snow.frag.glsl, SnowfallCanvas.tsx):** Interactive WebGL particle snowfall responding to cursor movement and viewport scaling.
+- **SCSS Holiday Lights & SVG Assets (holiday-lights.scss, snowflake.svg, pine-tree.svg):** Animated holiday bulbs and custom vector illustrations.
+- **Greeting Card Generator (GreetingCardMaker.tsx, card-template.html):** Customize recipient, sender, wish text, and color theme, then preview, copy, or download standalone HTML.
+- **Multi-Language Support (uz.json, en.json, ru.json):** Instant UI localization across Uzbek, English, and Russian.
+- **Web Audio Chime (HolidaySoundPlayer.tsx):** Zero-dependency synthesized winter bell melody.
+- **Backend & Data Contracts (api/wishes.py, database/schema.sql, src/graphql/schema.graphql):** FastAPI endpoints for holiday wishes alongside PostgreSQL/Supabase SQL tables and GraphQL types.
+
+## Tech Stack
+
+- **Frontend & Styling:** Next.js, TypeScript, Tailwind CSS, SCSS, GSAP, SVG, HTML
+- **Graphics & Audio:** GLSL Shaders, WebGL, Web Audio API
+- **Backend & Data:** Python (FastAPI), SQL, GraphQL, JSON
+- **DevOps & Tooling:** Docker, Makefile, Shell (setup.sh), GitHub Actions (ci.yml)
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+make dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To run the Python FastAPI wishes service:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+uvicorn api.wishes:app --reload --port 8000
+```
