@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -8,6 +8,7 @@ import SnowfallCanvas from "@/components/SnowfallCanvas";
 import Countdown2027 from "@/components/Countdown2027";
 import HolidaySoundPlayer from "@/components/HolidaySoundPlayer";
 import GreetingCardMaker from "@/components/GreetingCardMaker";
+import WishesWall from "@/components/WishesWall";
 import uz from "@/locales/uz.json";
 import en from "@/locales/en.json";
 import ru from "@/locales/ru.json";
@@ -118,6 +119,12 @@ export default function HomePage() {
 
           <div className="hero-stagger mt-8 flex flex-wrap justify-center gap-3">
             <a
+              href="#wishes-wall"
+              className="rounded-xl border border-white/15 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"
+            >
+              {t.hero.ctaWish}
+            </a>
+            <a
               href="#card-maker"
               className="rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
             >
@@ -127,6 +134,10 @@ export default function HomePage() {
         </section>
 
         <Countdown2027 labels={t.countdown} />
+
+        <div className="flex w-full justify-center">
+          <WishesWall />
+        </div>
 
         <div id="card-maker" className="flex w-full justify-center">
           <GreetingCardMaker />
