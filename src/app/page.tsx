@@ -6,7 +6,7 @@ import { Lightbulb, Sparkles } from "lucide-react";
 import HolidayLights from "@/components/HolidayLights";
 import SnowfallCanvas from "@/components/SnowfallCanvas";
 import Countdown2027 from "@/components/Countdown2027";
-import HolidaySoundPlayer from "@/components/HolidaySoundPlayer";
+import HolidayMusicBar from "@/components/HolidayMusicBar";
 import GreetingCardMaker from "@/components/GreetingCardMaker";
 import WishesWall from "@/components/WishesWall";
 import uz from "@/locales/uz.json";
@@ -83,18 +83,20 @@ export default function HomePage() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setLightsOn((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/75 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-amber-300/50"
-          >
-            <Lightbulb
-              className={`h-4 w-4 ${lightsOn ? "text-amber-300" : "text-slate-500"}`}
-            />
-            <span>{lightsOn ? t.lights.toggleOff : t.lights.toggleOn}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLightsOn((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/75 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-amber-300/50"
+            >
+              <Lightbulb
+                className={`h-3.5 w-3.5 ${lightsOn ? "text-amber-300" : "text-slate-500"}`}
+              />
+              <span>{lightsOn ? t.lights.toggleOff : t.lights.toggleOn}</span>
+            </button>
 
-          <HolidaySoundPlayer playLabel={t.sound.play} stopLabel={t.sound.stop} />
+            <HolidayMusicBar />
+          </div>
         </div>
       </header>
 
