@@ -20,6 +20,11 @@ const TRACKS: LocalTrack[] = [
     shortLabel: "2-Musiqa",
     src: "/holiday-song.mp3",
   },
+  {
+    id: "last-christmas",
+    shortLabel: "Last Christmas",
+    src: "/last-christmas.mp3",
+  },
 ];
 
 export default function HolidayMusicBar() {
