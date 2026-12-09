@@ -1,0 +1,25 @@
+﻿{
+  "hero": {
+    "title": "FROST 2027",
+    "subtitle": "Yangi yil shukuhi, interaktiv qor shaderlari va ko'p tilli arxitektura",
+    "ctaWish": "Tilak yaratish",
+    "ctaCard": "Tabriknoma yasash"
+  },
+  "countdown": {
+    "badge": "2027-YILGA TESKARI SANOQ",
+    "days": "Kun",
+    "hours": "Soat",
+    "minutes": "Daqiqa",
+    "seconds": "Soniya",
+    "celebrate": "Yangi 2027-Yil Bilan!"
+  },
+  "sound": {
+    "play": "Bayram ohangi: Yoqish",
+    "stop": "Bayram ohangi: O'chirish",
+    "hint": "Yumshoq qishki qo'ng'iroqcha ohangi"
+  },
+  "lights": {
+    "toggleOn": "Chiroqlarni yoqish",
+    "toggleOff": "Chiroqlarni o'chirish"
+  }
+}
