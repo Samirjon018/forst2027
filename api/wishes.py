@@ -1,103 +1,50 @@
-﻿from datetime import datetime, timezone
-from enum import Enum
-import random
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from time import time
 
-app = FastAPI(
-    title="frost27 Wishes Microservice",
-    description="Python FastAPI service for generating 2027 New Year wishes.",
-    version="1.0.0",
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-class Locale(str, Enum):
-    uz = "uz"
-    en = "en"
-    ru = "ru"
-
-
-WISH_BANK: dict[Locale, list[str]] = {
-    Locale.uz: [
-        "Yangi 2027-yil sizga mustahkam sog'lik, ulkan muvaffaqiyat va baraka olib kelsin!",
-        "Har bir yangi kuningiz ilhom, ezgu niyatlar ro'yobi va qordek musaffo quvonchlarga to'la bo'lsin.",
-        "2027-yilda eng dadil g'oyalaringiz amalga oshsin, yaqinlaringiz doim yoningizda bo'lsin!",
-        "Yangi yil qadami qutlug' kelib, mehnatlaringizning munosib mevasini ko'rish nasib etsin.",
-    ],
-    Locale.en: [
-        "May 2027 bring you bold breakthroughs, lasting health, and moments worth remembering.",
-        "Wishing you a crisp winter start and a year full of clarity, momentum, and joy.",
-        "Here is to new horizons, meaningful milestones, and warmth around you throughout 2027.",
-        "May every challenge in 2027 turn into a stepping stone toward your biggest goals.",
-    ],
-    Locale.ru: [
-        "Пусть 2027 год принесёт крепкое здоровье, смелые победы и тепло в каждый дом!",
-        "Желаю ярких идей, уверенного роста и исполнения самых заветных желаний в новом году.",
-        "Пусть каждый день 2027 года будет наполнен вдохновением, гармонией и радостью.",
-        "С Новым 2027 годом! Пусть удача сопутствует всем вашим начинаниям.",
-    ],
-}
-
+router = APIRouter(prefix="/api/wishes", tags=["wishes"])
 
 class WishCreate(BaseModel):
-    author_name: str = Field(..., min_length=2, max_length=80)
-    message: str = Field(..., min_length=3, max_length=400)
-    locale: Locale = Locale.uz
+    author: str = Field(default="Mehmon", min_length=1, max_length=50)
+    message: str = Field(..., min_length=1, max_length=240)
 
-
-class WishResponse(BaseModel):
-    author_name: str
+class WishItem(BaseModel):
+    id: str
+    author: str
     message: str
-    locale: Locale
-    created_at: str
+    likes: int
+    createdAt: str
 
+_WISHES_DB: list[WishItem] = [
+    WishItem(id="wish-1", author="Samirjon", message="2027-yil har bir loyihada toza kod, tez deploy va katta muvaffaqiyatlar yili bo'lsin!", likes=12, createdAt="2027 Edition"),
+    WishItem(id="wish-2", author="Aziza", message="Yangi yilda barcha orzular amalga oshsin, oilamizda fayz, baraka va xotirjamlik hukm sursin.", likes=9, createdAt="2027 Edition"),
+    WishItem(id="wish-3", author="Temur", message="O'rganishdan aslo to'xtamaylik - 2027-yil yangi bilimlar va dadil g'oyalar yili bo'lsin!", likes=7, createdAt="2027 Edition"),
+]
 
-CUSTOM_WISHES: list[WishResponse] = []
+@router.get("", response_model=list[WishItem])
+def list_wishes() -> list[WishItem]:
+    return _WISHES_DB
 
-
-@app.get("/api/health")
-def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "frost27-wishes-api"}
-
-
-@app.get("/api/wishes/random")
-def random_wish(locale: Locale = Query(default=Locale.uz)) -> dict[str, str]:
-    pool = WISH_BANK[locale]
-    return {
-        "locale": locale.value,
-        "wish": random.choice(pool),
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-    }
-
-
-@app.get("/api/wishes", response_model=list[WishResponse])
-def list_wishes(locale: Locale | None = None) -> list[WishResponse]:
-    if locale is None:
-        return CUSTOM_WISHES
-    return [item for item in CUSTOM_WISHES if item.locale == locale]
-
-
-@app.post("/api/wishes", response_model=WishResponse, status_code=201)
-def create_wish(payload: WishCreate) -> WishResponse:
-    cleaned_author = payload.author_name.strip()
-    cleaned_message = payload.message.strip()
-    if not cleaned_author or not cleaned_message:
-        raise HTTPException(status_code=400, detail="Author and message cannot be empty.")
-
-    record = WishResponse(
-        author_name=cleaned_author,
-        message=cleaned_message,
-        locale=payload.locale,
-        created_at=datetime.now(timezone.utc).isoformat(),
+@router.post("", response_model=WishItem, status_code=201)
+def create_wish(payload: WishCreate) -> WishItem:
+    clean_msg = payload.message.strip()
+    if not clean_msg:
+        raise HTTPException(status_code=400, detail="Tilak matni bo'sh bo'lmasligi kerak")
+    item = WishItem(
+        id=f"wish-{int(time() * 1000)}",
+        author=payload.author.strip() or "Mehmon",
+        message=clean_msg,
+        likes=1,
+        createdAt="Hozirgina",
     )
-    CUSTOM_WISHES.insert(0, record)
-    return record
+    _WISHES_DB.insert(0, item)
+    return item
+
+@router.post("/{wish_id}/like", response_model=WishItem)
+def toggle_like(wish_id: str, delta: int = 1) -> WishItem:
+    for idx, item in enumerate(_WISHES_DB):
+        if item.id == wish_id:
+            updated = item.model_copy(update={"likes": max(0, item.likes + delta)})
+            _WISHES_DB[idx] = updated
+            return updated
+    raise HTTPException(status_code=404, detail="Tilak topilmadi")
