@@ -1,0 +1,84 @@
+﻿$colors: (
+  red: #ff3b5c,
+  gold: #ffd166,
+  emerald: #06d6a0,
+  cyan: #38bdf8,
+  purple: #c084fc
+);
+
+.holiday-wire {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    border-bottom: 2px solid rgba(148, 163, 184, 0.35);
+    border-radius: 50%;
+  }
+}
+
+.holiday-bulb {
+  position: relative;
+  width: 12px;
+  height: 22px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation-duration: 1.8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #334155;
+    border-radius: 2px;
+  }
+
+  @each $name, $hex in $colors {
+    &--#{$name} {
+      background: $hex;
+      box-shadow: 0 4px 18px 4px rgba($hex, 0.75);
+      animation-name: glow-#{$name};
+    }
+  }
+
+  &:nth-child(odd) {
+    animation-delay: 0.4s;
+  }
+
+  &:nth-child(3n) {
+    animation-delay: 0.9s;
+  }
+}
+
+@each $name, $hex in $colors {
+  @keyframes glow-#{$name} {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1.05);
+      box-shadow: 0 4px 22px 6px rgba($hex, 0.9);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.92);
+      box-shadow: 0 2px 6px 1px rgba($hex, 0.25);
+    }
+  }
+}
