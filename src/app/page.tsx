@@ -1,69 +1,141 @@
-import Image from "next/image";
+﻿"use client";
 
-export default function Home() {
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Lightbulb, Sparkles } from "lucide-react";
+import HolidayLights from "@/components/HolidayLights";
+import SnowfallCanvas from "@/components/SnowfallCanvas";
+import Countdown2027 from "@/components/Countdown2027";
+import HolidaySoundPlayer from "@/components/HolidaySoundPlayer";
+import GreetingCardMaker from "@/components/GreetingCardMaker";
+import uz from "@/locales/uz.json";
+import en from "@/locales/en.json";
+import ru from "@/locales/ru.json";
+
+type Lang = "uz" | "en" | "ru";
+
+const LOCALES = { uz, en, ru } as const;
+
+export default function HomePage() {
+  const [lang, setLang] = useState<Lang>("uz");
+  const [lightsOn, setLightsOn] = useState(true);
+  const heroRef = useRef<HTMLDivElement | null>(null);
+
+  const t = LOCALES[lang];
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-stagger", {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="relative min-h-screen overflow-x-hidden bg-[#070b14] text-slate-100 selection:bg-sky-400/30 selection:text-white">
+      <HolidayLights enabled={lightsOn} />
+      <SnowfallCanvas count={220} />
+
+      {/* Orqa fon nurlari */}
+      <div className="pointer-events-none fixed inset-0 z-0">
+        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="absolute top-1/3 right-1/5 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" />
+      </div>
+
+      {/* Yuqori boshqaruv paneli */}
+      <header className="relative z-30 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pt-12 pb-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <img
+            src="/snowflake.svg"
+            alt="Snowflake"
+            className="h-8 w-8 animate-spin"
+            style={{ animationDuration: "18s" }}
+          />
+          <span className="font-mono text-sm font-bold tracking-widest text-sky-300">
+            FROST27
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-xl border border-white/10 bg-slate-900/75 p-1 backdrop-blur-md">
+            {(["uz", "en", "ru"] as Lang[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold uppercase transition ${
+                  lang === code
+                    ? "bg-sky-500 text-slate-950"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setLightsOn((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/75 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-amber-300/50"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <Lightbulb
+              className={`h-4 w-4 ${lightsOn ? "text-amber-300" : "text-slate-500"}`}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span>{lightsOn ? t.lights.toggleOff : t.lights.toggleOn}</span>
+          </button>
+
+          <HolidaySoundPlayer playLabel={t.sound.play} stopLabel={t.sound.stop} />
+        </div>
+      </header>
+
+      {/* Asosiy kontent */}
+      <main className="relative z-30 mx-auto flex max-w-6xl flex-col items-center gap-14 px-4 py-10 sm:px-6 sm:py-14">
+        <section ref={heroRef} className="flex max-w-4xl flex-col items-center text-center">
+          <div className="hero-stagger mb-4 flex items-center gap-3">
+            <img src="/pine-tree.svg" alt="Pine tree" className="h-14 w-12" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-medium text-amber-200">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              2027 EDITION
+            </span>
+          </div>
+
+          <h1 className="hero-stagger bg-gradient-to-b from-white via-sky-100 to-sky-300 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-7xl">
+            {t.hero.title}
+          </h1>
+
+          <p className="hero-stagger mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+            {t.hero.subtitle}
+          </p>
+
+          <div className="hero-stagger mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href="#card-maker"
+              className="rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+            >
+              {t.hero.ctaCard}
+            </a>
+          </div>
+        </section>
+
+        <Countdown2027 labels={t.countdown} />
+
+        <div id="card-maker" className="flex w-full justify-center">
+          <GreetingCardMaker />
         </div>
       </main>
+
+      <footer className="relative z-30 border-t border-white/10 bg-slate-950/60 py-6 text-center text-xs text-slate-400 backdrop-blur-md">
+        <p>frost27 — Built with Next.js, TypeScript, Tailwind, SCSS, GSAP, GLSL, Python, SQL & GraphQL.</p>
+      </footer>
     </div>
   );
 }
