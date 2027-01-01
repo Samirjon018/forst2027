@@ -1,17 +1,17 @@
 {
   "hero": {
-    "title": "FROST 2027",
+    "title": "FROST 2028",
     "subtitle": "New Year atmosphere, interactive GLSL snowfall, and polyglot architecture",
     "ctaWish": "Generate Wish",
     "ctaCard": "Create Greeting Card"
   },
   "countdown": {
-    "badge": "COUNTDOWN TO 2027",
+    "badge": "COUNTDOWN TO 2028",
     "days": "Days",
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds",
-    "celebrate": "Happy New Year 2027!"
+    "celebrate": "Happy New Year 2028!"
   },
   "sound": {
     "play": "Holiday Chime: On",

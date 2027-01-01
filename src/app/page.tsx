@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { Lightbulb, Sparkles } from "lucide-react";
 import HolidayLights from "@/components/HolidayLights";
 import SnowfallCanvas from "@/components/SnowfallCanvas";
-import Countdown2027 from "@/components/Countdown2027";
+import Countdown2028 from "@/components/Countdown2028"; // yoki mavjud nomingiz
 import HolidayMusicBar from "@/components/HolidayMusicBar";
 import GreetingCardMaker from "@/components/GreetingCardMaker";
 import WishesWall from "@/components/WishesWall";
@@ -61,7 +61,7 @@ export default function HomePage() {
             style={{ animationDuration: "18s" }}
           />
           <span className="font-mono text-sm font-bold tracking-widest text-sky-300">
-            FROST27
+            FROST28
           </span>
         </div>
 
@@ -107,7 +107,7 @@ export default function HomePage() {
             <img src="/pine-tree.svg" alt="Pine tree" className="h-14 w-12" />
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-medium text-amber-200">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              2027 EDITION
+              2028 EDITION
             </span>
           </div>
 
@@ -135,7 +135,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Countdown2027 labels={t.countdown} />
+        <Countdown2028 labels={t.countdown} targetDate="2028-01-01T00:00:00+05:00" />
 
         <div className="flex w-full justify-center">
           <WishesWall />
@@ -147,7 +147,7 @@ export default function HomePage() {
       </main>
 
       <footer className="relative z-30 border-t border-white/10 bg-slate-950/60 py-6 text-center text-xs text-slate-400 backdrop-blur-md">
-        <p>frost27 — Built with Next.js, TypeScript, Tailwind, SCSS, GSAP, GLSL, Python, SQL & GraphQL.</p>
+        <p>frost28 — Built with Next.js, TypeScript, Tailwind, SCSS, GSAP, GLSL, Python, SQL & GraphQL.</p>
       </footer>
     </div>
   );
