@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Lightbulb, Sparkles } from "lucide-react";
+import { Check, Copy, Lightbulb, Sparkles } from "lucide-react";
 import HolidayLights from "@/components/HolidayLights";
 import SnowfallCanvas from "@/components/SnowfallCanvas";
-import Countdown2028 from "@/components/Countdown2028"; // yoki mavjud nomingiz
+import Countdown2028 from "@/components/Countdown2028";
+import GoalCard2028 from "@/components/GoalCard2028";
 import HolidayMusicBar from "@/components/HolidayMusicBar";
 import GreetingCardMaker from "@/components/GreetingCardMaker";
 import WishesWall from "@/components/WishesWall";
@@ -20,9 +21,30 @@ const LOCALES = { uz, en, ru } as const;
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>("uz");
   const [lightsOn, setLightsOn] = useState(true);
+  const [copied, setCopied] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   const t = LOCALES[lang];
+
+  useEffect(() => {
+    const savedLang = window.localStorage.getItem("frost28_lang") as Lang | null;
+    if (savedLang && ["uz", "en", "ru"].includes(savedLang)) {
+      setLang(savedLang);
+    }
+
+    const savedLights = window.localStorage.getItem("frost28_lights");
+    if (savedLights !== null) {
+      setLightsOn(savedLights === "true");
+    }
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("frost28_lang", lang);
+  }, [lang]);
+
+  useEffect(() => {
+    window.localStorage.setItem("frost28_lights", String(lightsOn));
+  }, [lightsOn]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -38,6 +60,16 @@ export default function HomePage() {
 
     return () => ctx.revert();
   }, []);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#070b14] text-slate-100 selection:bg-sky-400/30 selection:text-white">
@@ -95,6 +127,24 @@ export default function HomePage() {
               <span>{lightsOn ? t.lights.toggleOff : t.lights.toggleOn}</span>
             </button>
 
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/75 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-sky-400/50"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Nusxalandi</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-sky-300" />
+                  <span>Ulashish</span>
+                </>
+              )}
+            </button>
+
             <HolidayMusicBar />
           </div>
         </div>
@@ -138,6 +188,10 @@ export default function HomePage() {
         <Countdown2028 labels={t.countdown} targetDate="2028-01-01T00:00:00+05:00" />
 
         <div className="flex w-full justify-center">
+          <GoalCard2028 />
+        </div>
+
+        <div id="wishes-wall" className="flex w-full justify-center">
           <WishesWall />
         </div>
 
@@ -147,7 +201,7 @@ export default function HomePage() {
       </main>
 
       <footer className="relative z-30 border-t border-white/10 bg-slate-950/60 py-6 text-center text-xs text-slate-400 backdrop-blur-md">
-        <p>frost28 — Built with Next.js, TypeScript, Tailwind, SCSS, GSAP, GLSL, Python, SQL & GraphQL.</p>
+        <p>frost28 — Built with Next.js, TypeScript, Tailwind, SCSS, GSAP, GLSL, Python, SQL &amp; GraphQL.</p>
       </footer>
     </div>
   );
