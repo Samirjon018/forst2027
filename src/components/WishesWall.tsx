@@ -11,13 +11,13 @@ interface WishItem {
   createdAt: string;
 }
 
-const STORAGE_KEY = "frost27_wishes_wall_v1";
+const STORAGE_KEY = "frost28_wishes_wall_v1";
 const API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
 
 const INITIAL_WISHES: WishItem[] = [
-  { id: "wish-1", author: "Samirjon", message: "2027-yil har bir loyihada toza kod, tez deploy va katta muvaffaqiyatlar yili bo'lsin!", likes: 12, createdAt: "2027 Edition" },
-  { id: "wish-2", author: "Aziza", message: "Yangi yilda barcha orzular amalga oshsin, oilamizda fayz, baraka va xotirjamlik hukm sursin.", likes: 9, createdAt: "2027 Edition" },
-  { id: "wish-3", author: "Temur", message: "O'rganishdan aslo to'xtamaylik - 2027-yil yangi bilimlar va dadil g'oyalar yili bo'lsin!", likes: 7, createdAt: "2027 Edition" },
+  { id: "wish-1", author: "Samirjon", message: "2028-yil har bir loyihada toza kod, tez deploy va katta muvaffaqiyatlar yili bo'lsin!", likes: 12, createdAt: "2028 Edition" },
+  { id: "wish-2", author: "Aziza", message: "Yangi yilda barcha orzular amalga oshsin, oilamizda fayz, baraka va xotirjamlik hukm sursin.", likes: 9, createdAt: "2028 Edition" },
+  { id: "wish-3", author: "Temur", message: "O'rganishdan aslo to'xtamaylik - 2028-yil yangi bilimlar va dadil g'oyalar yili bo'lsin!", likes: 7, createdAt: "2028 Edition" },
 ];
 
 export default function WishesWall() {
@@ -102,7 +102,7 @@ export default function WishesWall() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <MessageSquareHeart className="h-5 w-5 text-sky-300" />
-          <h2 className="text-xl font-bold text-white sm:text-2xl">2027 Tilaklar Devori</h2>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">2028 Tilaklar Devori</h2>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-200">
           <Sparkles className="h-3.5 w-3.5 text-amber-300" />
@@ -111,7 +111,7 @@ export default function WishesWall() {
       </div>
       <form onSubmit={handleAddWish} className="mb-8 grid gap-3 sm:grid-cols-3">
         <input type="text" value={author} onChange={(e) => setAuthor(e.target.value)} placeholder="Ismingiz (masalan, Sardor)" maxLength={50} className="rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-sky-400" />
-        <input type="text" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Yangi 2027-yil uchun tilagingizni yozing..." maxLength={240} required className="rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-sky-400" />
+        <input type="text" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Yangi 2028-yil uchun tilagingizni yozing..." maxLength={240} required className="rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-sky-400" />
         <button type="submit" disabled={submitting} className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 disabled:opacity-60">
           <Send className="h-4 w-4" />
           {submitting ? "Yuborilmoqda..." : "Tilak qoldirish"}

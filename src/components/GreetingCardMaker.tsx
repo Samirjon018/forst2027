@@ -30,7 +30,7 @@ export default function GreetingCardMaker() {
   const [recipient, setRecipient] = useState("Do'stim");
   const [sender, setSender] = useState("Samirjon");
   const [wishText, setWishText] = useState(
-    "Yangi 2027-yil sizga yangi imkoniyatlar, mustahkam sog'lik va katta yutuqlar olib kelsin!"
+    "Yangi 2028-yil sizga yangi imkoniyatlar, mustahkam sog'lik va katta yutuqlar olib kelsin!"
   );
   const [themeKey, setThemeKey] = useState<ThemeKey>("aurora");
   const [copied, setCopied] = useState(false);
@@ -42,13 +42,13 @@ export default function GreetingCardMaker() {
     const safeSender = sender.trim() || "Samirjon";
     const safeWish =
       wishText.trim() ||
-      "Yangi 2027-yil baxt, baraka va muvaffaqiyat olib kelsin!";
+      "Yangi 2028-yil baxt, baraka va muvaffaqiyat olib kelsin!";
 
     return `<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <title>2027 Tabriknoma — ${safeRecipient}</title>
+  <title>2028 Tabriknoma — ${safeRecipient}</title>
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070b14; color: #f8fafc; font-family: system-ui, sans-serif; padding: 24px; }
     .box { max-width: 520px; width: 100%; background: #0f172a; border: 1px solid rgba(125,211,252,0.3); border-radius: 24px; padding: 32px; text-align: center; }
@@ -59,8 +59,8 @@ export default function GreetingCardMaker() {
 </head>
 <body>
   <div class="box">
-    <div>FROST 2027</div>
-    <h1>Yangi 2027-Yil Bilan, ${safeRecipient}!</h1>
+    <div>FROST 2028</div>
+    <h1>Yangi 2028-Yil Bilan, ${safeRecipient}!</h1>
     <p>${safeWish}</p>
     <div class="sign">— ${safeSender}</div>
   </div>
@@ -90,7 +90,7 @@ export default function GreetingCardMaker() {
         <div className="flex items-center gap-2.5">
           <Gift className="h-5 w-5 text-amber-300" />
           <h2 className="text-xl font-bold text-white sm:text-2xl">
-            2027 Tabriknoma Yaratuvchi
+            2028 Tabriknoma Yaratuvchi
           </h2>
         </div>
 
@@ -189,10 +189,10 @@ export default function GreetingCardMaker() {
           <div>
             <div className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest ${activeTheme.accent}`}>
               <Sparkles className="h-3.5 w-3.5" />
-              FROST 2027 CARD
+              FROST 2028 CARD
             </div>
             <h3 className="mt-3 text-2xl font-bold text-amber-200">
-              Yangi 2027-Yil Bilan, {recipient || "Do'stim"}!
+              Yangi 2028-Yil Bilan, {recipient || "Do'stim"}!
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
               {wishText || "Yangi yil baxt va muvaffaqiyat olib kelsin!"}
