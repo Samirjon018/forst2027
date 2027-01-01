@@ -1,25 +1,20 @@
 {
   "hero": {
-    "title": "FROST 2028",
-    "subtitle": "New Year atmosphere, interactive GLSL snowfall, and polyglot architecture",
-    "ctaWish": "Generate Wish",
-    "ctaCard": "Create Greeting Card"
+    "title": "Counting Down to 2028",
+    "subtitle": "Wishes wall and greeting cards for the 2028 celebration.",
+    "ctaWish": "Leave a wish",
+    "ctaCard": "Create a card"
   },
   "countdown": {
-    "badge": "COUNTDOWN TO 2028",
+    "badge": "Time until 2028",
     "days": "Days",
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds",
-    "celebrate": "Happy New Year 2028!"
-  },
-  "sound": {
-    "play": "Holiday Chime: On",
-    "stop": "Holiday Chime: Off",
-    "hint": "Gentle winter bell melody"
+    "celebrate": "Happy New Year 2028! 🎉"
   },
   "lights": {
-    "toggleOn": "Turn Lights On",
-    "toggleOff": "Turn Lights Off"
+    "toggleOn": "Lights on",
+    "toggleOff": "Lights off"
   }
 }

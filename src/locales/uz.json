@@ -1,25 +1,20 @@
 {
   "hero": {
-    "title": "FROST 2028",
-    "subtitle": "Yangi yil shukuhi, interaktiv qor shaderlari va ko'p tilli arxitektura",
-    "ctaWish": "Tilak yaratish",
-    "ctaCard": "Tabriknoma yasash"
+    "title": "Yangi 2028-yilni kutib olamiz",
+    "subtitle": "Tilaklar devori va tabrik kartochkalari bilan 2028-yilga tayyorgarlik.",
+    "ctaWish": "Tilak qoldirish",
+    "ctaCard": "Tabrik yasash"
   },
   "countdown": {
-    "badge": "2028-YILGA TESKARI SANOQ",
+    "badge": "2028-yilgacha qolgan vaqt",
     "days": "Kun",
     "hours": "Soat",
     "minutes": "Daqiqa",
     "seconds": "Soniya",
-    "celebrate": "Yangi 2028-Yil Bilan!"
-  },
-  "sound": {
-    "play": "Bayram ohangi: Yoqish",
-    "stop": "Bayram ohangi: O'chirish",
-    "hint": "Yumshoq qishki qo'ng'iroqcha ohangi"
+    "celebrate": "2028-yil muborak! 🎉"
   },
   "lights": {
     "toggleOn": "Chiroqlarni yoqish",
-    "toggleOff": "Chiroqlarni o'chirish"
+    "toggleOff": "Chiroqlarni o‘chirish"
   }
 }
